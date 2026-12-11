@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About & FAQ | Campus Errand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',system-ui,sans-serif;}
+:root{--primary:#2563eb;--text:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;}
+body{background:var(--bg);color:var(--text);line-height:1.6;}
+a{text-decoration:none;color:inherit;}
+.container{max-width:760px;margin:0 auto;padding:0 20px;}
+.navbar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.05);}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;height:64px;}
+.logo{font-weight:800;font-size:1.25rem;display:flex;align-items:center;gap:8px;}
+.logo span{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;display:flex;align-items:center;justify-content:center;}
+.nav-links{display:flex;gap:6px;list-style:none;}
+.nav-links a{padding:9px 18px;border-radius:10px;font-weight:500;color:var(--muted);transition:.2s;}
+.nav-links a:hover{background:#eff6ff;color:var(--primary);}
+.nav-links a.active{background:var(--primary);color:#fff;}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;padding:8px;}
+.hamburger span{width:24px;height:2.5px;background:var(--text);border-radius:2px;}
+.mobile-menu{display:none;flex-direction:column;background:#fff;border-bottom:1px solid var(--line);padding:8px 20px;}
+.mobile-menu a{padding:12px;font-weight:500;color:var(--muted);}
+.mobile-menu.show{display:flex;}
+section{padding:40px 0;}
+h2{font-size:1.8rem;font-weight:800;margin-bottom:16px;}
+.faq-item{background:#fff;border-radius:14px;margin-bottom:12px;box-shadow:0 10px 30px rgba(15,23,42,.08);overflow:hidden;}
+.faq-q{width:100%;text-align:left;padding:20px 24px;background:none;font-weight:600;font-size:1.02rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:inherit;}
+.faq-q .arrow{transition:.3s;color:var(--primary);}
+.faq-item.open .arrow{transform:rotate(180deg);}
+.faq-a{max-height:0;overflow:hidden;transition:.3s;color:var(--muted);padding:0 24px;}
+.faq-item.open .faq-a{max-height:200px;padding:0 24px 18px;}
+.contact-box{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border-radius:18px;padding:36px;text-align:center;margin-top:36px;}
+.contact-box a{text-decoration:underline;}
+.btn{display:inline-block;padding:13px 28px;border-radius:12px;font-weight:600;background:#fff;color:var(--primary-dark);margin-top:16px;cursor:pointer;border:none;}
+footer{background:#0f172a;color:#94a3b8;text-align:center;padding:24px;font-size:.9rem;margin-top:40px;}
+@media(max-width:768px){.nav-links{display:none;}.hamburger{display:flex;}}
+</style>
+</head>
+<body>
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo"><span>🏃</span>CampusErrand</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="order.html">Place Order</a>
+      <a href="about.html" class="active">About & FAQ</a>
+    </nav>
+    <button class="hamburger" id="ham" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mmenu">
+    <a href="index.html">Home</a>
+    <a href="order.html">Place Order</a>
+    <a href="about.html">About & FAQ</a>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <h2>About Us</h2>
+    <p>Campus Errand Service is run by students, for students. We help you finish small errands on campus safely and affordably.</p>
+
+    <h2 style="margin-top:36px">FAQ</h2>
+    <div class="faq-item">
+      <button class="faq-q">How much does it cost? <span class="arrow">▼</span></button>
+      <div class="faq-a"><p>Prices depend on distance and task, agreed between you and the runner. Short trips start from ¥3.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Is it safe? <span class="arrow">▼</span></button>
+      <div class="faq-a"><p>All runners are students from our university. We protect your personal information and do not share it.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How fast can my order be delivered? <span class="arrow">▼</span></button>
+      <div class="faq-a"><p>Most orders are matched within minutes and delivered in about 15 minutes on average.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How to contact support? <span class="arrow">▼</span></button>
+      <div class="faq-a"><p>Send an email to campushelper@example.com, we reply within a day.</p></div>
+    </div>
+
+    <div class="contact-box">
+      <h2>Contact Us</h2>
+      <p>Questions, feedback or partnership? Reach out anytime.</p>
+      <p style="margin-top:10px">📧 <a href="mailto:campushelper@example.edu">campushelper@example.edu</a></p>
+      <button class="btn" onclick="location.href='mailto:campushelper@example.edu'">Send Email Now</button>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Campus Errand Service · A student group project</footer>
+
+<script>
+const ham=document.getElementById('ham'),mmenu=document.getElementById('mmenu');
+ham.addEventListener('click',()=>{ham.classList.toggle('open');mmenu.classList.toggle('show');});
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{q.parentElement.classList.toggle('open');});
+});
+</script>
+</body>
+</html>
